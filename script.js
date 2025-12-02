@@ -21,7 +21,7 @@ button.addEventListener("click", function () {
   };
   arr.push(obj);
 
-  sorting("descending");
+  sorting();
   players();
 
   firstinput.value = "";
@@ -72,7 +72,12 @@ function players() {
     });
 
     minus.addEventListener("click", function () {
-      player.score = Math.max(0, player.score - 5);
+      if (player.score < 5) {
+        alert("Value is less than 5");
+      } 
+      else {
+        player.score = Math.max(0, player.score - 5);
+      }
       sorting();
       players();
     });
